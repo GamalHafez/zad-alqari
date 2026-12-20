@@ -4,6 +4,7 @@ import EmptyState from "@/components/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { books } from "@/data/books";
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 
 export function generateStaticParams() {
   return books.map((b) => ({ slug: b.slug }));
@@ -42,7 +43,7 @@ export default async function BookPage({ params }: PageProps) {
       </h2>
 
       <Image
-        src={cover || ""}
+        src={asset(cover)}
         alt="Post cover"
         width={400}
         height={300}
@@ -56,7 +57,7 @@ export default async function BookPage({ params }: PageProps) {
 
       <h3 className="mt-6 text-lg font-semibold">ملخّص بصري</h3>
       <Image
-        src={infographic}
+        src={asset(infographic)}
         alt="Infographic"
         width={600}
         height={400}
