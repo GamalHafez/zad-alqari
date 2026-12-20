@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Book } from "@/data/books";
+import { asset } from "@/lib/asset";
 
 const BlogCard = ({ book }: { book: Book }) => {
   const { title, description, author, category, cover } = book;
@@ -9,7 +10,7 @@ const BlogCard = ({ book }: { book: Book }) => {
   return (
     <Card className="group w-3xs cursor-pointer overflow-hidden border-0 shadow-lg transition-transform duration-300 hover:scale-[1.02] hover:shadow-xl">
       <Image
-        src={cover}
+        src={asset(cover)}
         alt="Post cover"
         width={400}
         height={300}
