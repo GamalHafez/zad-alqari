@@ -5,13 +5,17 @@ import { Badge } from "@/components/ui/badge";
 import { books } from "@/data/books";
 import Image from "next/image";
 
+export function generateStaticParams() {
+  return books.map((b) => ({ slug: b.slug }));
+}
+
 type PageProps = {
   params: Promise<{
     slug: string;
   }>;
 };
 
-const Page = async ({ params }: PageProps) => {
+export default async function BookPage({ params }: PageProps) {
   const { slug } = await params;
   const book = books.find((b) => b.slug === slug);
 
@@ -63,5 +67,3 @@ const Page = async ({ params }: PageProps) => {
     </div>
   );
 };
-
-export default Page;
