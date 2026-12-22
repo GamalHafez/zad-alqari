@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 
 const SocialLinks = () => {
   return (
@@ -13,7 +14,7 @@ const SocialLinks = () => {
           <Image
             width={20}
             height={20}
-            src="/images/linkedin.png"
+            src={asset("/images/linkedin.png")}
             alt="LinkedIn"
           />
         </a>
@@ -25,7 +26,12 @@ const SocialLinks = () => {
           rel="noopener noreferrer"
           className="transition-all duration-200 ease-out md:hover:scale-110 md:hover:opacity-80"
         >
-          <Image width={20} height={20} src="/images/github.png" alt="GitHub" />
+          <Image
+            width={20}
+            height={20}
+            src={asset("/images/github.png")}
+            alt="GitHub"
+          />
         </a>
       </li>
     </ul>
